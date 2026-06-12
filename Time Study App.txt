@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Study Formulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: white; }
+    </style>
+</head>
+<body>
+    <div id="app" class="min-h-screen p-4 md:p-8">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-blue-400">Time Study Formulator</h1>
+            <p class="text-slate-400">Laboratorium Teknik Industri</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Panel Input -->
+            <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-xl font-semibold mb-4 text-white">Parameter MOST</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-slate-300">Nilai A (Action):</label>
+                        <input type="number" id="valA" value="1" class="w-full bg-slate-900 p-2 rounded border border-slate-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300">Nilai B (Body):</label>
+                        <input type="number" id="valB" value="1" class="w-full bg-slate-900 p-2 rounded border border-slate-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300">Allowance (%):</label>
+                        <input type="number" id="allowance" value="10" class="w-full bg-slate-900 p-2 rounded border border-slate-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Hasil -->
+            <div class="bg-blue-900/20 p-6 rounded-xl shadow-lg border border-blue-500/30">
+                <h2 class="text-xl font-semibold mb-4 text-blue-400">Waktu Standar (Ws)</h2>
+                <div class="text-5xl font-bold text-white mb-2" id="hasilWs">0.00</div>
+                <p class="text-slate-300">Detik per siklus</p>
+                <button onclick="hitung()" class="mt-6 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition">
+                    Hitung Ulang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hitung() {
+            const a = parseFloat(document.getElementById('valA').value);
+            const b = parseFloat(document.getElementById('valB').value);
+            const all = parseFloat(document.getElementById('allowance').value);
+            
+            // Rumus sederhana: (A + B) * (1 + allowance/100)
+            const ws = (a + b) * (1 + (all / 100));
+            document.getElementById('hasilWs').innerText = ws.toFixed(2);
+        }
+        // Jalankan saat load
+        window.onload = hitung;
+    </script>
+</body>
+</html>
